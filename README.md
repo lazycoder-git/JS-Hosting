@@ -21,7 +21,6 @@ An interactive, opinionated 4-year engineering curriculum, DSA problem flows, an
   - 🛡️ **Cybersecurity** (`roadmap.sh/cyber-security`)
 - **Interactive Progress Tracker:** Persistent client-side checkboxes with real-time completion percentages saved in `localStorage`.
 - **Search & Filter:** Instant keyword filtering across all topics and patterns.
-- **60-30-10 Minimalist Design:** High-contrast reading layout with seamless Light and Dark modes.
 
 ---
 
