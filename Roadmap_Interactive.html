@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four-Year Roadmap | CS Engineering Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --sidebar-bg: #FFFFFF;
+      --card: #FFFFFF;
+      --card-alt: #F4F3F0;
+      --ink: #000000;
+      --muted: #4B5563;
+      --line: #E5E2DC;
+      --line-subtle: #EFECE6;
+      --accent: #2563EB;
+      --y1: #2563EB;
+      --y2: #059669;
+      --y3: #D97706;
+      --y4: #DC2626;
+      --sidebar-w: 280px;
+      --display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --body: 'Source Sans 3', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090B;
+      --sidebar-bg: #111114;
+      --card: #16161A;
+      --card-alt: #1E1E24;
+      --ink: #FFFFFF;
+      --muted: #A1A1AA;
+      --line: #27272A;
+      --line-subtle: #1F1F23;
+      --accent: #3B82F6;
+      --y1: #3B82F6;
+      --y2: #10B981;
+      --y3: #F59E0B;
+      --y4: #EF4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    /* Layout */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+      z-index: 100;
+      transition: transform .3s cubic-bezier(0.2, 0.8, 0.2, 1), background .25s;
+    }
+
+    .sidebar-header {
+      padding: 24px 20px 18px;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: block;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px 24px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 4px;
+    }
+
+    .nav-group {
+      margin-bottom: 22px;
+    }
+
+    .nav-group-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin: 2px 0;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all .15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      background: var(--card-alt);
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+      background: rgba(37, 99, 235, 0.08);
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .nav-link.active {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93C5FD;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      flex-shrink: 0;
+    }
+
+    .nav-link.active .nav-dot {
+      background: var(--accent);
+    }
+
+    .badge-subtle {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--line-subtle);
+      color: var(--muted);
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--sidebar-bg);
+    }
+
+    .theme-btn,
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+
+    .theme-btn:hover,
+    .action-pill:hover {
+      border-color: var(--ink);
+      background: var(--card-alt);
+    }
+
+    .theme-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    /* Mobile Header & Backdrop */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--sidebar-bg);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-trigger {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 95;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 28px 100px;
+      width: 100%;
+    }
+
+    /* Top Masthead */
+    .top-hero {
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h1.hero-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(34px, 5.5vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* Sticky Progress Rail */
+    .progress-rail {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      padding: 12px 0 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .rail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .rail-seg {
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+
+    .rail-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .rail-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      transition: width .45s cubic-bezier(0.3, 0.8, 0.3, 1);
+    }
+
+    .rail-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    .rail-name {
+      font-weight: 700;
+    }
+
+    .rail-pct {
+      color: var(--muted);
+    }
+
+    .rail-seg:hover .rail-name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Global Stats Bar & Search */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .search-svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .overall-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .overall-bar {
+      flex: 1;
+      height: 9px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .overall-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--y1), var(--y2), var(--y3), var(--y4));
+      border-radius: 99px;
+      transition: width .45s ease;
+    }
+
+    .overall-text {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Manifesto Opener */
+    .opener {
+      background: #111827;
+      color: #F9FAFB;
+      border: 1px solid #1F2937;
+      border-radius: 14px;
+      padding: 26px 26px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .opener h2 {
+      font-family: var(--display);
+      font-size: 24px;
+      margin-bottom: 12px;
+      letter-spacing: -.02em;
+      color: #FFFFFF;
+    }
+
+    .opener p {
+      color: #D1D5DB;
+      font-size: 15.5px;
+      margin-bottom: 12px;
+    }
+
+    .opener strong {
+      color: #FFFFFF;
+    }
+
+    .opener ul {
+      padding-left: 20px;
+      color: #D1D5DB;
+      font-size: 15px;
+    }
+
+    .opener li {
+      margin-bottom: 7px;
+    }
+
+    .opener li strong {
+      color: #FFFFFF;
+    }
+
+    /* Year Card */
+    .year-section {
+      margin-bottom: 28px;
+      scroll-margin-top: 80px;
+    }
+
+    .card-shell {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+
+    .card-shell.year-card {
+      border-left: 5px solid var(--accent);
+    }
+
+    .card-shell-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 20px 22px;
+      background: none;
+      border: 0;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .card-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-shell-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -.015em;
+      line-height: 1.15;
+    }
+
+    .card-counter {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+      background: var(--card-alt);
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line-subtle);
+    }
+
+    .card-chevron {
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+      margin-top: -2px;
+    }
+
+    .open>.card-shell-header .card-chevron {
+      transform: rotate(-135deg);
+      margin-top: 4px;
+    }
+
+    .card-shell-body {
+      display: none;
+      padding: 0 22px 24px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .open>.card-shell-body {
+      display: block;
+    }
+
+    .year-goal {
+      font-size: 15px;
+      color: var(--muted);
+      border-left: 3px solid var(--line);
+      padding: 6px 0 6px 14px;
+      margin: 18px 0 22px;
+      background: var(--card-alt);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Groups and Expandable Items */
+    .grp-block {
+      margin-top: 24px;
+    }
+
+    .grp-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+
+    .roadmap-item {
+      border: 1px solid var(--line-subtle);
+      border-radius: 10px;
+      margin: 8px 0;
+      background: var(--card);
+      transition: all .2s ease;
+      overflow: hidden;
+    }
+
+    .roadmap-item:hover {
+      border-color: var(--line);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .item-header {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px 14px;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-btn {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #BAC0CE;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      background: var(--card);
+      transition: all .18s ease;
+      padding: 0;
+    }
+
+    .check-btn::after {
+      content: "";
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid #FFF;
+      border-bottom: 2px solid #FFF;
+      transform: rotate(-45deg) scale(0);
+      transition: transform .18s cubic-bezier(0.3, 0.8, 0.3, 1);
+    }
+
+    .roadmap-item.completed .check-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .roadmap-item.completed .check-btn::after {
+      transform: rotate(-45deg) scale(1);
+    }
+
+    .item-text-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .roadmap-item.completed .item-title {
+      color: #9299A8;
+      text-decoration: line-through;
+    }
+
+    .item-quick-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .roadmap-item.completed .item-quick-desc {
+      color: #A6ACB9;
+    }
+
+    .item-expand-icon {
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: transform .2s;
+    }
+
+    .item-expand-icon svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+    }
+
+    .roadmap-item.expanded .item-expand-icon {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    /* Expandable Item Detail Panel */
+    .item-detail-panel {
+      display: none;
+      padding: 14px 16px 18px 48px;
+      background: var(--card-alt);
+      border-top: 1px solid var(--line-subtle);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .roadmap-item.expanded .item-detail-panel {
+      display: block;
+      animation: expandIn .22s ease;
+    }
+
+    @keyframes expandIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .detail-section {
+      margin-bottom: 12px;
+    }
+
+    .detail-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .detail-bullets {
+      padding-left: 18px;
+      margin: 4px 0 0;
+    }
+
+    .detail-bullets li {
+      margin-bottom: 4px;
+    }
+
+    .detail-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .detail-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .detail-link-pill:hover {
+      border-color: var(--accent);
+    }
+
+    /* Prose Sections (Extras) */
+    .prose-card {
+      margin: 24px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .prose-inner {
+      padding: 20px 22px 24px;
+      font-size: 15px;
+    }
+
+    .prose-inner p {
+      margin-bottom: 14px;
+    }
+
+    .prose-inner ul {
+      margin-bottom: 14px;
+      padding-left: 20px;
+    }
+
+    .prose-inner li {
+      margin-bottom: 8px;
+    }
+
+    .prose-inner h4 {
+      font-family: var(--display);
+      font-size: 18px;
+      margin: 20px 0 8px;
+    }
+
+    .prose-inner a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      margin: 14px 0;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--card-alt);
+    }
+
+    /* Toast */
+    .milestone-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 10px;
+      z-index: 200;
+      opacity: 0;
+      transition: all .35s cubic-bezier(0.3, 0.8, 0.3, 1);
+      pointer-events: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .milestone-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .mobile-header {
+        display: flex;
+      }
+
+      .sidebar-backdrop.active {
+        display: block;
+      }
+
+      .main-wrap {
+        padding: 24px 18px 80px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rail-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .item-detail-panel {
+        padding-left: 20px;
+      }
+
+      .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mobile-header">
+    <button class="menu-trigger" id="mobileMenuOpen" aria-label="Toggle navigation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+      <span>Menu</span>
+    </button>
+    <span style="font-family:var(--display); font-weight:800; font-size:17px;">4-Year CS Guide</span>
+    <button class="theme-btn" id="mobileThemeToggle" aria-label="Toggle theme">🌓</button>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="brand-tag">Engineering Playbook</span>
+        <a href="Roadmap_Interactive.html" class="brand-title">CS Roadmap & Guide</a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- 4-Year Plan -->
+        <div class="nav-group">
+          <div class="nav-group-title">
+            <span>4-Year Roadmap</span>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="#y1" class="nav-link active" data-nav="y1"><span class="nav-dot"
+                  style="background:var(--y1)"></span>Year 1 — DSA & Basics</a></li>
+            <li class="nav-item"><a href="#y2" class="nav-link" data-nav="y2"><span class="nav-dot"
+                  style="background:var(--y2)"></span>Year 2 — Track and DSA Flow</a></li>
+            <li class="nav-item"><a href="#y3" class="nav-link" data-nav="y3"><span class="nav-dot"
+                  style="background:var(--y3)"></span>Year 3 — Systems & PPO</a></li>
+            <li class="nav-item"><a href="#y4" class="nav-link" data-nav="y4"><span class="nav-dot"
+                  style="background:var(--y4)"></span>Year 4 — Placements</a></li>
+          </ul>
+        </div>
+
+        <!-- Tracks Link -->
+        <div class="nav-group">
+          <div class="nav-group-title">
+            <span>Specialization Tracks</span>
+            <span class="badge-subtle">Guide</span>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="Tracks_Interactive.html#ai" class="nav-link"><span class="nav-dot"
+                  style="background:#2563EB"></span>Artificial Intelligence</a></li>
+            <li class="nav-item"><a href="Tracks_Interactive.html#ml" class="nav-link"><span class="nav-dot"
+                  style="background:#7C3AED"></span>Machine Learning</a></li>
+            <li class="nav-item"><a href="Tracks_Interactive.html#web" class="nav-link"><span class="nav-dot"
+                  style="background:#059669"></span>Full Stack Dev</a></li>
+            <li class="nav-item"><a href="Tracks_Interactive.html#sec" class="nav-link"><span class="nav-dot"
+                  style="background:#DC2626"></span>Cybersecurity</a></li>
+          </ul>
+        </div>
+
+        <!-- Strategy & Deep Dives -->
+        <div class="nav-group">
+          <div class="nav-group-title">
+            <span>Insights & Strategy</span>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="#tracks-summary" class="nav-link"><span class="nav-dot"></span>The Four
+                Specialization Tracks Overview</a></li>
+            <li class="nav-item"><a href="#linkedin-x" class="nav-link"><span class="nav-dot"></span>LinkedIn & X
+                (Twitter) Strategy</a></li>
+            <li class="nav-item"><a href="#failure-modes" class="nav-link"><span class="nav-dot"></span>How This Roadmap
+                Breaks (And How to Fix It)</a></li>
+            <li class="nav-item"><a href="#curated-resources" class="nav-link"><span class="nav-dot"></span>Essential
+                Tools, Sheets & Links</a></li>
+          </ul>
+        </div>
+
+        <!-- DevWeekends Resources Placeholder Group -->
+        <div class="nav-group">
+          <div class="nav-group-title">
+            <span>Resources & Guides</span>
+            <span class="badge-subtle">Hub</span>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="https://resources.devweekends.com/" target="_blank" rel="noopener"
+                class="nav-link"><span class="nav-dot"></span>DevWeekends Portal ↗</a></li>
+            <li class="nav-item"><a href="https://resources.devweekends.com/resources/open-source-programs"
+                target="_blank" rel="noopener" class="nav-link"><span class="nav-dot"></span>Open Source Programs ↗</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-btn" id="themeToggle" title="Toggle Theme">
+          <svg viewBox="0 0 24 24" id="themeIcon">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span id="themeText">Theme</span>
+        </button>
+        <button class="action-pill" id="resetProgressBtn" title="Reset all checked items">Reset</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrap">
+      <header class="top-hero">
+        <span class="hero-eyebrow">Interactive Blueprint</span>
+        <h1 class="hero-title">Four-Year CS Roadmap</h1>
+        <p class="hero-desc">Click any checkbox to record progress. Click any item card to expand comprehensive
+          deep-dive guidance, "you're ready when" checkpoints, and curated materials.</p>
+      </header>
+
+      <!-- Sticky Progress Rail -->
+      <div class="progress-rail">
+        <div class="rail-grid" id="railGrid"></div>
+      </div>
+
+      <!-- Controls Row -->
+      <div class="controls-row">
+        <div class="search-box">
+          <svg class="search-svg" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="searchInput" class="search-input"
+            placeholder="Search roadmap topics (e.g. dynamic programming, DBMS, resume)..." autocomplete="off">
+        </div>
+        <div class="btn-group">
+          <button class="ctrl-btn" id="expandAllItems">Expand All Details</button>
+          <button class="ctrl-btn" id="collapseAllItems">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- Overall Progress -->
+      <div class="overall-card">
+        <span class="overall-text" id="overallCount">0 / 0</span>
+        <div class="overall-bar">
+          <div class="overall-fill" id="overallFill"></div>
+        </div>
+        <span class="overall-text" id="overallPct">0%</span>
+      </div>
+
+      <!-- Manifesto / Opener -->
+      <section class="opener">
+        <h2>Before the roadmap, read this</h2>
+        <p>Everything below is a plan for one part of your life. It is not a plan for your life.</p>
+        <p><strong>College is four years long and you get them once.</strong> The friendships here form under conditions
+          you'll never have again — same place, same schedule, years to let them deepen. Nobody finishes college wishing
+          they'd solved two hundred more problems. Plenty finish wishing they'd said yes more often.</p>
+        <ul>
+          <li><strong>Protect one full day a week:</strong> No DSA, no projects, no guilt. This makes four years
+            sustainable.</li>
+          <li><strong>Say yes to the trip, the fest, the 2 AM idea:</strong> These become the stories. The problem sets
+            don't.</li>
+          <li><strong>Join something unrelated to code:</strong> Music, sport, drama, photography — anything with no
+            placement value.</li>
+          <li><strong>Sleep, and move:</strong> Not wellness advice, mechanics: exhausted practice doesn't stick.</li>
+          <li><strong>Talk to someone when it gets heavy:</strong> Comparison is relentless. Asking for help early is
+            ordinary.</li>
+        </ul>
+      </section>
+
+      <!-- Roadmap Years Container -->
+      <div id="yearsContainer"></div>
+
+      <!-- Extra Strategy Sections -->
+      <div id="extrasContainer"></div>
+
+      <!-- Closer -->
+      <div style="margin-top: 48px; padding-top: 26px; border-top: 2px solid var(--ink);">
+        <h3 style="font-family: var(--display); font-size: 20px; margin-bottom: 12px;">The Whole Thing in Four Lines
+        </h3>
+        <div style="font-family: var(--mono); font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line);">
+          <b>Year 1</b> — DSA, all of it. C++, Git, contests.</div>
+        <div style="font-family: var(--mono); font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line);">
+          <b>Year 2</b> — Pick track → build → OOP/DBMS → first internship.</div>
+        <div style="font-family: var(--mono); font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line);">
+          <b>Year 3</b> — OS/CN/System Design → second internship → PPO.</div>
+        <div style="font-family: var(--mono); font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line);">
+          <b>Year 4</b> — Revise, apply, close.</div>
+        <p style="font-size: 13.5px; color: var(--muted); margin-top: 18px; font-family: var(--mono);">Progress is saved
+          in your browser's local storage automatically.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       COMPREHENSIVE DATA MODEL WITH EXPANDABLE DETAILED DESCRIPTIONS
+       ========================================================================= */
+    const YEARS_DATA = [
+      {
+        id: "y1",
+        name: "Year 1",
+        accent: "var(--y1)",
+        title: "DSA, start to finish",
+        goal: "By the end: you solve a medium problem in 30 minutes and can explain why your solution is optimal.",
+        groups: [
+          {
+            name: "Month 0 — Setup & Environment",
+            items: [
+              {
+                t: "C++ syntax and modern tooling",
+                d: "Two weeks max. Compile, run, and debug cleanly from the command line.",
+                detail: {
+                  why: "C++ provides STL speed and exact memory comprehension, making it the highest-yield language for competitive programming and online assessments.",
+                  milestones: [
+                    "Master standard I/O fast tricks (cin.tie(NULL), ios_base::sync_with_stdio(false)).",
+                    "Understand pointers, references, value vs reference passing, and basic memory layout.",
+                    "Set up VS Code or CLion with a terminal compile-and-run workflow."
+                  ],
+                  links: [
+                    ["Learn C++ Tutorial", "https://www.learncpp.com/"],
+                    ["CP-Algorithms", "https://cp-algorithms.com/"]
+                  ]
+                }
+              },
+              {
+                t: "Git and GitHub from day one",
+                d: "add, commit, push, branches, clean READMEs. Publicly commit every solution.",
+                detail: {
+                  why: "A consistent GitHub streak isn't just vanity — it creates an unforgeable record of persistence and gets you comfortable with version control before team projects start.",
+                  milestones: [
+                    "Create a dedicated 'dsa-journey' or 'leetcode-solutions' public repository.",
+                    "Commit daily with clean messages: 'Add solution for LC #15: 3Sum with two-pointer approach'.",
+                    "Write a clean README documenting patterns mastered."
+                  ],
+                  links: [
+                    ["Learn Git & GitHub (roadmap.sh)", "https://roadmap.sh/git-github"],
+                    ["Git Official Documentation", "https://git-scm.com/doc"],
+                    ["GitHub Skills (Interactive)", "https://skills.github.com/"],
+                    ["Oh My Git! (Game)", "https://ohmygit.org/"],
+                    ["Conventional Commits", "https://www.conventionalcommits.org/"]
+                  ]
+                }
+              },
+              {
+                t: "Linux command line & terminal proficiency",
+                d: "File system, bash commands, shell scripting, SSH basics.",
+                detail: {
+                  why: "Servers, cloud infrastructure, Docker, and enterprise tooling run on Linux. Terminal fluency saves hundreds of hours throughout your engineering journey.",
+                  milestones: [
+                    "Navigate directories, manipulate files (grep, find, sed, awk), pipe outputs.",
+                    "Understand file permissions (chmod, chown) and process management (ps, kill, top)."
+                  ],
+                  links: [
+                    ["Linux Journey", "https://linuxjourney.com/"],
+                    ["OverTheWire Bandit (CTF)", "https://overthewire.org/wargames/bandit/"],
+                    ["The Missing Semester (MIT)", "https://missing.csail.mit.edu/"],
+                    ["ExplainShell", "https://explainshell.com/"]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            name: "Months 1–3 — Core Foundations (~120 Problems)",
+            items: [
+              {
+                t: "C++ STL Mastery",
+                d: "vector, map, unordered_map, set, priority_queue, sort, iterators. Don't reinvent what STL gives you.",
+                detail: {
+                  why: "Interviewers test your algorithmic thinking, not your ability to hand-code a hash table in a 40-minute interview. STL knowledge makes you 3x faster.",
+                  milestones: [
+                    "Know time and space complexity of every operation on map vs unordered_map.",
+                    "Use custom comparators with std::sort and std::priority_queue effortlessly.",
+                    "Master lower_bound and upper_bound on sorted collections."
+                  ]
+                }
+              },
+              {
+                t: "Arrays, Strings, Two Pointers & Sliding Window",
+                d: "Prefix sums, contiguous subarrays, two-sum variations, variable vs fixed sliding window.",
+                detail: {
+                  why: "Sliding window and two pointers turn O(N^2) naive brute force into optimal O(N) linear scans. Over 30% of interview array questions belong to these two patterns.",
+                  milestones: [
+                    "Solve 3Sum, Container With Most Water, and Trapping Rain Water.",
+                    "Solve Minimum Window Substring and Longest Substring Without Repeating Characters without hints."
+                  ],
+                  links: [
+                    ["NeetCode 150 Sliding Window", "https://neetcode.io/practice"]
+                  ]
+                }
+              },
+              {
+                t: "Binary Search (including Binary Search on Answer)",
+                d: "Classic binary search, rotated arrays, searching monotonic predicate spaces.",
+                detail: {
+                  why: "'Binary Search on Answer' is one of the most frequently asked medium/hard patterns where the answer range is bounded and monotonic (e.g., Koko Eating Bananas, Capacity to Ship Packages).",
+                  milestones: [
+                    "Write bug-free binary search without off-by-one errors (left + (right - left) / 2).",
+                    "Identify when a problem can be framed as: 'isPossible(mid) -> bool'."
+                  ]
+                }
+              },
+              {
+                t: "Rigorous Complexity Analysis",
+                d: "Big-O, Big-Omega, worst/average/amortized time and auxiliary space.",
+                detail: {
+                  why: "In every single interview, the very first question after writing code is: 'What is the time and space complexity? Can we do better?'",
+                  milestones: [
+                    "Calculate recurrence relations using the Master Theorem.",
+                    "Distinguish between auxiliary stack space in recursion vs allocated heap memory."
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            name: "Months 4–6 — The Recursion Wall & Trees (~150 Problems)",
+            items: [
+              {
+                t: "Recursion → Backtracking",
+                d: "Subsets, permutations, combination sum, N-Queens, Sudoku solver. Push through the plateau.",
+                detail: {
+                  why: "Most students stall here. Backtracking is the mental bridge to Trees and Dynamic Programming. Once the 'choose, explore, un-choose' template clicks, a huge barrier falls.",
+                  milestones: [
+                    "Visualize state-space recursion trees on paper before touching code.",
+                    "Understand pass-by-reference state backtracking vs returning new objects.",
+                    "Solve Combination Sum I/II, Word Search, and Subsets II cold."
+                  ]
+                }
+              },
+              {
+                t: "Linked Lists, Stacks, Queues & Monotonic Stack",
+                d: "Fast/slow pointers, reverse list, next greater element, largest rectangle in histogram.",
+                detail: {
+                  why: "Monotonic stack is a favorite FAANG interview pattern for problems asking for 'the next nearest element that satisfies condition X'.",
+                  milestones: [
+                    "Reverse a linked list iteratively and recursively in under 5 minutes.",
+                    "Detect and break cycles using Floyd's Tortoise and Hare.",
+                    "Solve Daily Temperatures and Largest Rectangle in Histogram."
+                  ]
+                }
+              },
+              {
+                t: "Binary Trees & BSTs",
+                d: "DFS traversals, BFS level-order, LCA, tree serialization, BST validation.",
+                detail: {
+                  why: "Tree problems are 90% recursion. They test whether you can solve sub-problems bottom-up and pass results up the call stack.",
+                  milestones: [
+                    "Solve Diameter of Binary Tree, Lowest Common Ancestor (LCA), and Max Path Sum.",
+                    "Construct trees from preorder/inorder traversal arrays."
+                  ]
+                }
+              },
+              {
+                t: "Heaps & Priority Queues",
+                d: "Top-K elements, merge K sorted lists, median from data stream.",
+                detail: {
+                  why: "Heaps maintain dynamic order in O(log N). Vital for streaming data, scheduling algorithms, and graph shortest path algorithms.",
+                  milestones: [
+                    "Solve Find Median from Data Stream (two-heap pattern).",
+                    "Solve Top K Frequent Elements and Task Scheduler."
+                  ]
+                }
+              },
+              {
+                t: "Advanced Hashing Patterns",
+                d: "Prefix sum + hash map, frequency buckets, rolling hashes.",
+                detail: {
+                  why: "Combining running prefix calculations with hash map lookups turns O(N^2) subarray problems into clean O(N) one-pass solutions (e.g. Subarray Sum Equals K).",
+                  milestones: [
+                    "Master Subarray Sum Equals K and Continuous Subarray Sum.",
+                    "Know how to handle collision resolution and hash function complexities."
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            name: "Months 7–9 — Graphs & Dynamic Programming (~150 Problems)",
+            items: [
+              {
+                t: "Graphs: Traversal, Cycles & Topo Sort",
+                d: "BFS, DFS, connected components, Kahn's algorithm, bipartite matching.",
+                detail: {
+                  why: "Real systems are graphs (social networks, dependency graphs, route planning). Topological sort appears constantly in build-system and course-schedule interview questions.",
+                  milestones: [
+                    "Solve Number of Islands, Clone Graph, and Course Schedule I & II.",
+                    "Implement Kahn's BFS Topological Sort and DFS Cycle Detection cleanly."
+                  ]
+                }
+              },
+              {
+                t: "Advanced Graph Algorithms: Dijkstra & DSU",
+                d: "Shortest path with weighted edges, Disjoint Set Union (Union-Find) with path compression.",
+                detail: {
+                  why: "DSU solves dynamic connectivity in near-constant time (inverse Ackermann O(alpha(N))). Dijkstra is the bedrock of network routing.",
+                  milestones: [
+                    "Write DSU with union-by-rank and path compression from memory in 3 minutes.",
+                    "Solve Network Delay Time and Redundant Connection."
+                  ]
+                }
+              },
+              {
+                t: "Dynamic Programming: Classic Patterns",
+                d: "0/1 Knapsack, Unbounded Knapsack, Longest Common Subsequence (LCS), Longest Increasing Subsequence (LIS), Matrix DP.",
+                detail: {
+                  why: "DP is repetition over cleverness. Every DP question reduces to: State definition -> Base cases -> Transition equation -> Iteration order -> Space optimization.",
+                  milestones: [
+                    "Write Memoization (Top-Down) and convert it to Tabulation (Bottom-Up).",
+                    "Space-optimize 2D DP grids to 1D rolling arrays.",
+                    "Solve Coin Change, Edit Distance, and House Robber series."
+                  ]
+                }
+              },
+              {
+                t: "Greedy Algorithms vs DP",
+                d: "Interval scheduling, jump game, gas station — and proving why greedy works.",
+                detail: {
+                  why: "The hardest part about Greedy is knowing when it fails and DP is required. You must be able to justify the greedy choice property.",
+                  milestones: [
+                    "Solve Non-overlapping Intervals, Merge Intervals, and Gas Station."
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            name: "Months 10–12 — Consolidation & Practice (~100 Problems)",
+            items: [
+              {
+                t: "Tries, Bit Manipulation & Intervals",
+                d: "Prefix trees, XOR tricks, single number, bitmasks for subset DP.",
+                detail: {
+                  why: "Tries power auto-complete and search engines; bit manipulation provides O(1) state representations for combinatorial problems.",
+                  milestones: [
+                    "Implement Trie with insert, search, and startsWith.",
+                    "Solve Maximum XOR of Two Numbers in an Array."
+                  ]
+                }
+              },
+              {
+                t: "Adopt NeetCode 150 as Your Structured Checklist",
+                d: "Pattern-organized problem sheet with video explanations. The gold standard interview benchmark.",
+                detail: {
+                  why: "If you can solve the NeetCode 150 without looking at hints, you are technically qualified for 85%+ of tech interviews globally.",
+                  milestones: [
+                    "Finish all 150 problems categorized across 18 patterns.",
+                    "Maintain an error log of problems you couldn't solve on the first try."
+                  ],
+                  links: [
+                    ["NeetCode 150 Tracker", "https://neetcode.io/practice"]
+                  ]
+                }
+              },
+              {
+                t: "20+ Weekly Contests on LeetCode or Codeforces",
+                d: "Timed live contests teach speed, adrenaline control, and edge-case discipline.",
+                detail: {
+                  why: "Untimed practice creates a false sense of security. Contests simulate the high-pressure timer of an actual online assessment.",
+                  milestones: [
+                    "Reach 1650+ LeetCode rating (consistently solving 3 out of 4 problems).",
+                    "Always upsolve the problem you couldn't solve during the contest."
+                  ],
+                  links: [
+                    ["LeetCode Contests", "https://leetcode.com/contest/"]
+                  ]
+                }
+              },
+              {
+                t: "For CP Enthusiasts: CP 31 Sheet & TLE Eliminators",
+                d: "Structured daily competitive programming sheet from 800 to 1600+ difficulty.",
+                detail: {
+                  why: "If your ambitions include ICPC or achieving Candidate Master / Master on Codeforces, this structured sheet provides progressive rating-based training.",
+                  milestones: [
+                    "Complete the 800-1000 rating brackets of the CP 31 Sheet.",
+                    "Watch Algorithms with Shayan and Colin Galen for CP psychology and number theory."
+                  ],
+                  links: [
+                    ["TLE CP-31 Sheet", "https://www.tle-eliminators.com/cp-sheet"]
+                  ]
+                }
+              },
+              {
+                t: "Sample All 4 Specialization Tracks",
+                d: "Spend one weekend each on AI/ML, Full Stack, Mobile Dev, and Cybersecurity. Collect data to choose.",
+                detail: {
+                  why: "Don't pick a specialization based on hype. Spend 48 hours building something rudimentary in each track to discover what kind of debugging you enjoy.",
+                  milestones: [
+                    "Read through the Specialization Track Guide (linked in sidebar).",
+                    "Commit to one track for the next 18 months by the end of Year 1."
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            name: "Year 1 Checkpoint",
+            items: [
+              {
+                t: "500+ quality problems solved with public GitHub commits",
+                d: "Deep pattern recognition across all major data structures.",
+                detail: {
+                  why: "500 isn't an arbitrary number — it's the threshold where pattern recognition becomes instinctive. You stop seeing problems as unique puzzles and start recognizing templates.",
+                  milestones: [
+                    "Maintain a public GitHub repository with clean, well-commented solutions organized by pattern.",
+                    "Track solve rates by category — you should have 80%+ success on medium problems in your strongest 5 patterns.",
+                    "Review your error log monthly to identify persistent weak spots."
+                  ]
+                }
+              },
+              {
+                t: "Solve medium problems within 25–30 minutes cold",
+                d: "Explain approach, edge cases, and Big-O before coding.",
+                detail: {
+                  why: "Interviews give you 35–45 minutes total, including clarifications and follow-ups. If you need 40 minutes to just code the solution, you'll fail the interview even if the code is correct.",
+                  milestones: [
+                    "Time yourself on every practice problem — no excuses, no pausing the clock.",
+                    "Practice thinking aloud: narrate your approach as if an interviewer is listening.",
+                    "Identify 2–3 edge cases before writing a single line of code."
+                  ]
+                }
+              },
+              {
+                t: "Contest rating steadily rising",
+                d: "Participated in at least 15–20 live rounds.",
+                detail: {
+                  why: "Contest ratings are the most objective, unfakeable measure of problem-solving speed and accuracy under pressure. Recruiters at top companies check Codeforces and LeetCode profiles.",
+                  milestones: [
+                    "Participate in weekly LeetCode contests consistently for 4+ months.",
+                    "Target 1400+ LeetCode rating or 1200+ Codeforces rating by end of Year 1.",
+                    "Always upsolve the contest problems you couldn't finish during the timer."
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "y2",
+        name: "Year 2",
+        accent: "var(--y2)",
+        title: "Projects, CS Fundamentals & First Internship",
+        goal: "Three things ready by December: a shipped, deployed project, solid OOP + DBMS, and a polished 1-page resume.",
+        groups: [
+          {
+            name: "Semester 3 — Build The Core Assets",
+            items: [
+              {
+                t: "Commit to Your Chosen Track for 18 Months",
+                d: "No more endless exploration. Stick with AI/ML, Full Stack, Mobile, or Security.",
+                detail: {
+                  why: "Switching tracks every three months keeps you permanently at the beginner level. Depth in one domain makes you hireable as an intern.",
+                  milestones: [
+                    "Select your focus track based on Year 1 sampling.",
+                    "Map out the 4 stages defined in the Track Guide."
+                  ]
+                }
+              },
+              {
+                t: "Learn Python or TypeScript Properly",
+                d: "Virtual environments, project structure, typing, async patterns — not just basic scripting.",
+                detail: {
+                  why: "Writing professional code requires knowing package managers, formatting, linters, type safety, and testing libraries.",
+                  milestones: [
+                    "Understand pip/poetry/uv, virtualenvs, and typing in Python.",
+                    "Or understand tsconfig, npm/pnpm, ES modules, and async/await in TypeScript."
+                  ]
+                }
+              },
+              {
+                t: "Ship Flagship Project #1 by November (Live URL)",
+                d: "Deployed, custom domain/hosted, real README, architecture diagram, user authentication.",
+                detail: {
+                  why: "Recruiters and engineers do not clone repositories to run them locally. A live URL with demo credentials gets 10x more attention.",
+                  milestones: [
+                    "Implement real authentication (JWT, OAuth 2.0, or Supabase).",
+                    "Connect to a real database (PostgreSQL/MongoDB) with proper schema design.",
+                    "Deploy backend to Render/Railway/AWS and frontend to Vercel/Netlify."
+                  ]
+                }
+              },
+              {
+                t: "Object-Oriented Programming (OOP) Deep Dive",
+                d: "Inheritance vs Composition, Encapsulation, Polymorphism, Abstraction, and SOLID Principles.",
+                detail: {
+                  why: "Second-year internship interviews almost always include an OOP design question (e.g. Design a Parking Lot, Design a Library Management System).",
+                  milestones: [
+                    "Explain and code all 5 SOLID principles with real examples.",
+                    "Know Design Patterns: Factory, Singleton, Observer, Strategy, and Builder."
+                  ]
+                }
+              },
+              {
+                t: "Database Management Systems (DBMS) & SQL",
+                d: "ACID properties, Normalization (1NF to BCNF), Indexing (B+ Trees), Transactions, Joins.",
+                detail: {
+                  why: "DBMS questions are standardized across technical interviews. Understanding query optimization and transaction isolation sets you apart.",
+                  milestones: [
+                    "Write complex multi-table SQL queries with joins, subqueries, and window functions.",
+                    "Explain how indexes work under the hood and why over-indexing hurts write performance."
+                  ]
+                }
+              },
+              {
+                t: "DSA Maintenance Mode (3–5 problems/week)",
+                d: "Preserve your problem-solving speed without burning out while coursework and projects take time.",
+                detail: {
+                  why: "DSA skills decay rapidly if abandoned completely. A low, steady cadence of 3-5 hard/medium problems keeps your intuition sharp.",
+                  milestones: [
+                    "Do 1 LeetCode contest per weekend.",
+                    "Expand into NeetCode 250 or Faraz's 300 Sheet."
+                  ]
+                }
+              },
+              {
+                t: "Craft a 1-Page FAANGPath-Style Resume in October",
+                d: "Action verbs + What you built + Quantifiable results. Get it reviewed by 3 seniors/engineers.",
+                detail: {
+                  why: "Weak resumes say 'Built a web app'. Strong resumes say 'Architected a real-time collaborative editor in React & Go with WebSockets, handling 50 concurrent connections with <50ms latency'.",
+                  milestones: [
+                    "Use the Overleaf FAANGPath or Jake's Resume LaTeX template.",
+                    "Ensure zero formatting errors, clickable project links, and clear tech stack tags."
+                  ],
+                  links: [
+                    ["FAANGPath Resume Template", "https://www.overleaf.com/latex/templates/faangpath-simple-template/npsfpdqnxmbc"]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            name: "Semester 4 — Outbound Applications & Conversion",
+            items: [
+              {
+                t: "Targeted Cold Outbound to Startups & Founders",
+                d: "Seed & Series-A startups hire capable 2nd-year engineers; big tech mostly reserves campus hiring for 3rd years.",
+                detail: {
+                  why: "One customized email/DM with a link to a live project and a specific feature you could build converts at 20x the rate of generic job portal clicks.",
+                  milestones: [
+                    "Identify 30 startups on Wellfound (AngelList), Y Combinator directory, or X.",
+                    "Send concise outreach messages highlighting your live shipped project and git commits."
+                  ]
+                }
+              },
+              {
+                t: "Open Source Programs (GSoC, LFX, MLH, Summer of Bitcoin)",
+                d: "Proposals close Dec–March. Start contributing to target orgs early.",
+                detail: {
+                  why: "Open source programs pay generous stipends and give you enterprise-grade codebase experience that recruiters revere.",
+                  milestones: [
+                    "Explore the Open Source Programs Directory (devweekends.com).",
+                    "Submit small doc/bug-fix PRs in January to get known by repository maintainers."
+                  ],
+                  links: [
+                    ["Open Source Programs Directory", "https://resources.devweekends.com/resources/open-source-programs"]
+                  ]
+                }
+              },
+              {
+                t: "Research Internships with Professors",
+                d: "Cold email professors at premier institutes (IITs, IIITs, IISc, or international labs).",
+                detail: {
+                  why: "If you want an AI/ML or systems track career, research under a recognized professor results in letters of recommendation and papers.",
+                  milestones: [
+                    "Read 2 recent papers by the target professor before emailing.",
+                    "Mention specifically how your skills match their ongoing lab projects."
+                  ]
+                }
+              },
+              {
+                t: "Ship Project #2 & Merge First Significant Open Source PR",
+                d: "Deeper complexity: WebSockets, caching, background workers, or public npm/pip package.",
+                detail: {
+                  why: "A second project proves you aren't a one-hit wonder and gives you multiple talking points in interviews."
+                }
+              }
+            ]
+          },
+          {
+            name: "Year 2 Checkpoint",
+            items: [
+              {
+                t: "Summer Internship or Research Fellowship secured",
+                detail: {
+                  why: "An internship by Year 2 end proves you can operate in a professional environment. Even a small startup internship gives you real-world codebases, code reviews, and deployment experience that no personal project can replicate.",
+                  milestones: [
+                    "Landed at least one technical internship, open source fellowship, or research position.",
+                    "Can articulate what you built, the technical decisions you made, and the impact of your work."
+                  ]
+                }
+              },
+              {
+                t: "Two production-quality projects with live links",
+                detail: {
+                  why: "Recruiters and engineers do not clone repos and run them locally. Two live projects with real URLs, demo credentials, and clean READMEs make you immediately credible.",
+                  milestones: [
+                    "Both projects are deployed and accessible via a public URL (not localhost).",
+                    "Each project has a comprehensive README with architecture diagrams, tech stack, and setup instructions.",
+                    "At least one project has real users or solves a genuine problem."
+                  ]
+                }
+              },
+              {
+                t: "OOP and DBMS theoretical & practical foundations rock solid",
+                detail: {
+                  why: "OOP design questions and SQL queries appear in 80%+ of campus placement interviews. Weak fundamentals here mean getting eliminated before the DSA round.",
+                  milestones: [
+                    "Can solve 'Design a Parking Lot' or 'Design a Library System' using SOLID principles in under 30 minutes.",
+                    "Can write complex multi-table SQL JOINs, subqueries, and window functions without reference."
+                  ]
+                }
+              },
+              {
+                t: "DSA speed maintained",
+                detail: {
+                  why: "DSA skills decay within 3–4 weeks of inactivity. Students who stop practicing during Year 2 face a painful rebuild in Year 3 placement season.",
+                  milestones: [
+                    "Solving 3–5 medium/hard problems per week consistently.",
+                    "Participating in at least 2 LeetCode contests per month.",
+                    "Contest rating has not dropped from Year 1 peak."
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "y3",
+        name: "Year 3",
+        accent: "var(--y3)",
+        title: "Systems Engineering, Scalability & Pre-Placement Offers",
+        goal: "You have real engineering experience. Use it as leverage to secure a top-tier internship and convert it into a Pre-Placement Offer (PPO).",
+        groups: [
+          {
+            name: "Semester 5 — Operating Systems, Networking & System Design",
+            items: [
+              {
+                t: "Operating Systems Core Concepts",
+                d: "Processes vs Threads, Concurrency, Mutexes/Semaphores, CPU Scheduling, Virtual Memory, Paging, Deadlocks.",
+                detail: {
+                  why: "High-paying companies test OS to see if you understand what happens beneath high-level abstractions.",
+                  milestones: [
+                    "Explain race conditions, deadlocks (Coffman conditions), and how mutexes differ from semaphores.",
+                    "Understand virtual memory, page replacement algorithms, and TLB cache."
+                  ]
+                }
+              },
+              {
+                t: "Computer Networks & The Web Protocol Stack",
+                d: "TCP/IP vs UDP, 3-Way Handshake, DNS, HTTP/1.1 vs HTTP/2 vs HTTP/3, TLS/SSL, WebSockets.",
+                detail: {
+                  why: "The famous 'What happens when you type google.com into your browser' tests your end-to-end understanding of networking.",
+                  milestones: [
+                    "Explain TCP flow control, congestion control, and connection termination.",
+                    "Analyze network traffic packets using Wireshark."
+                  ]
+                }
+              },
+              {
+                t: "Low-Level & High-Level System Design Fundamentals",
+                d: "Load Balancers, Caching (Redis), CDNs, Database Sharding, CAP Theorem, Message Queues (Kafka/RabbitMQ), Rate Limiters.",
+                detail: {
+                  why: "System design separates junior developers from senior engineers. Third-year candidates who know system design stand out massively.",
+                  milestones: [
+                    "Study the System Design Primer on GitHub.",
+                    "Design on paper: URL Shortener (TinyURL), Rate Limiter, Pastebin, and Notification Service."
+                  ],
+                  links: [
+                    ["System Design Primer", "https://github.com/donnemartin/system-design-primer"]
+                  ]
+                }
+              },
+              {
+                t: "On-Campus / High-Tier Internship Application Sprint",
+                d: "Target Tier-1 tech companies, fintech firms, and hyper-growth startups.",
+                detail: {
+                  why: "Third-year summer internships are the primary pipeline for full-time return offers (PPOs)."
+                }
+              }
+            ]
+          },
+          {
+            name: "Semester 6 — The Internship That Converts & Capstone",
+            items: [
+              {
+                t: "Execute Your Summer Internship to Win a PPO",
+                d: "Understand the codebase fast, communicate proactively, deliver end-to-end features, ask good questions.",
+                detail: {
+                  why: "A PPO in hand before Year 4 begins completely eliminates placement stress, letting you focus on learning or high-risk ventures.",
+                  milestones: [
+                    "Schedule weekly 1:1 check-ins with your manager.",
+                    "Document your deliverables and document architectural decisions."
+                  ]
+                }
+              },
+              {
+                t: "Flagship Capstone Project #3",
+                d: "Large-scale distributed system, AI pipeline, or developer tooling with active community users.",
+                detail: {
+                  why: "Your capstone should be a portfolio piece you can speak about passionately for 30 minutes in any technical interview."
+                }
+              },
+              {
+                t: "Higher Studies Fork (MS / GATE / MBA)",
+                d: "If pursuing higher education, take GRE/GATE and secure professor recommendation letters now."
+              }
+            ]
+          },
+          {
+            name: "Year 3 Checkpoint",
+            items: [
+              {
+                t: "All 5 core CS fundamentals complete (DSA, OOP, DBMS, OS, CN)",
+                detail: {
+                  why: "These five subjects form the universal interview syllabus. Every company from startups to FAANG tests some combination of these — there are no shortcuts.",
+                  milestones: [
+                    "Can answer 50 rapid-fire questions across all five subjects without hesitation.",
+                    "Have written notes or flashcards for quick revision during placement season.",
+                    "Understand how these subjects connect: e.g., OS process scheduling relates to CPU-bound algorithm optimization."
+                  ]
+                }
+              },
+              {
+                t: "System Design basics mastered",
+                detail: {
+                  why: "System Design separates 15 LPA offers from 25+ LPA offers. Third-year candidates who can sketch a load-balanced, cached, horizontally-scaled architecture stand out dramatically.",
+                  milestones: [
+                    "Can whiteboard-design URL Shortener, Rate Limiter, Chat System, and Notification Service.",
+                    "Understand CAP theorem tradeoffs and can justify choosing CP vs AP for a given system.",
+                    "Know when to use SQL vs NoSQL, caching strategies, and message queue patterns."
+                  ]
+                }
+              },
+              {
+                t: "Second summer internship completed with PPO discussion underway",
+                detail: {
+                  why: "A Pre-Placement Offer (PPO) from your Year 3 internship eliminates placement anxiety entirely and lets you negotiate from a position of strength.",
+                  milestones: [
+                    "Delivered end-to-end features during the internship with documented impact metrics.",
+                    "Built strong relationships with your manager and team — PPO decisions are as much about culture fit as technical skill.",
+                    "If no PPO, have a clear list of companies for off-campus applications ready by August."
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "y4",
+        name: "Year 4",
+        accent: "var(--y4)",
+        title: "Conversion, Placement Season & Launch",
+        goal: "Turn four years of preparation into top-tier offers. New learning now is procrastination in disguise — focus on execution.",
+        groups: [
+          {
+            name: "Semester 7 — Placement Season & Off-Campus Blitz",
+            items: [
+              {
+                t: "Structured Revision in Priority Order",
+                d: "DSA Speed Drills > Core CS Fundamentals > Defending Project Architecture > Behavioral.",
+                detail: {
+                  why: "In placement season, memory decay is the enemy. Quick 30-minute daily formula reviews for DBMS, OS, and CN prevent silly interview mistakes.",
+                  milestones: [
+                    "Review NeetCode 150 top patterns.",
+                    "Review 50 standard DBMS, OS, and CN interview questions."
+                  ]
+                }
+              },
+              {
+                t: "Master Your Resume Line by Line",
+                d: "Every single bullet point is a 15-minute deep technical interrogation. If you can't defend it, delete it.",
+                detail: {
+                  why: "Interviewers will ask: 'Why did you choose PostgreSQL over MongoDB here? What happens if traffic grows 10x? How did you handle cache invalidation?'",
+                  milestones: [
+                    "Conduct 3+ peer mock interviews grilling each other on resume claims."
+                  ]
+                }
+              },
+              {
+                t: "Behavioral & Leadership Preparation (STAR Method)",
+                d: "Situation, Task, Action, Result. Have ready stories for conflict, failure, leadership, and tight deadlines.",
+                detail: {
+                  why: "Technically competent candidates regularly lose offers by giving rambling, arrogant, or vague behavioral answers.",
+                  milestones: [
+                    "Prepare 5 core stories formatted in STAR method.",
+                    "Craft an authentic, insightful answer for: 'Tell me about a project that failed'."
+                  ]
+                }
+              },
+              {
+                t: "Aggressive Off-Campus Referral Pipeline",
+                d: "Reach out to alumni and engineers on LinkedIn with job IDs and customized pitches.",
+                detail: {
+                  why: "Don't depend solely on your campus placement cell. Great off-campus roles open year-round."
+                }
+              }
+            ]
+          },
+          {
+            name: "Semester 8 — Final Polish & Career Start",
+            items: [
+              {
+                t: "With an offer: Master the production stack and tools of your upcoming company",
+                detail: {
+                  why: "The gap between 'I can code' and 'I can be productive on Day 1' is enormous. Learning your company's stack before joining lets you contribute immediately instead of spending your first month reading documentation.",
+                  milestones: [
+                    "Identify the primary tech stack (language, framework, cloud provider, CI/CD tools) and build a small project using it.",
+                    "Read the company's engineering blog and understand their architecture decisions.",
+                    "Familiarize yourself with their development workflow (Git branching strategy, code review process, deployment pipeline)."
+                  ]
+                }
+              },
+              {
+                t: "Without an offer: Continuous off-cycle startup outreach and open-source contributions",
+                detail: {
+                  why: "Many excellent companies hire year-round outside formal campus placement cycles. Consistent outreach and visible open-source work keep your pipeline active.",
+                  milestones: [
+                    "Send 5–10 targeted applications per week to startups on Wellfound, Y Combinator Work at a Startup, and LinkedIn.",
+                    "Maintain active open-source contributions — even small PRs to popular projects signal competence.",
+                    "Attend meetups, hackathons, and tech conferences to expand your network."
+                  ]
+                }
+              },
+              {
+                t: "Complete and publish final engineering capstone thesis",
+                detail: {
+                  why: "Your capstone is often the last major project before entering industry. A well-documented, published thesis demonstrates research rigor and communication skills.",
+                  milestones: [
+                    "Choose a thesis topic that aligns with your career track and has practical applications.",
+                    "Document your methodology, experiments, and results thoroughly.",
+                    "Publish on GitHub with a comprehensive README and consider writing a blog post or paper summarizing your findings."
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const EXTRAS_DATA = [
+      {
+        id: "tracks-summary",
+        eyebrow: "Decision Framework",
+        title: "The Four Specialization Tracks Overview",
+        html: `
+    <p>Complete learning paths, roadmaps, and reality checks are in our dedicated <a href="Tracks_Interactive.html">Tracks Guide</a>.</p>
+    <table class="data-table">
+      <thead>
+        <tr><th>Track</th><th>Best If You Want</th><th>Tradeoff & Reality</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Artificial Intelligence</b></td><td>Building AI-powered products, LLM integration, agent systems</td><td>Fast-evolving ecosystem; strong SWE skills needed alongside AI knowledge.</td></tr>
+        <tr><td><b>Machine Learning</b></td><td>Research-style experiments, deep math, model architectures</td><td>Heaviest math; fewer fresher roles without MS/PhD.</td></tr>
+        <tr><td><b>Full Stack Dev</b></td><td>Immediate visual feedback, shipping products quickly</td><td>Most crowded market; requires polish and live deployments to stand out.</td></tr>
+        <tr><td><b>Cybersecurity</b></td><td>Finding vulnerabilities, deep network and kernel internals</td><td>Few fresher openings; certifications and CTF rankings heavily emphasized.</td></tr>
+      </tbody>
+    </table>
+    <p><b>Strategy:</b> Sample each track during Year 1, commit to one by Year 2 for 18 months, and build deep mastery.</p>
+  `
+      },
+      {
+        id: "linkedin-x",
+        eyebrow: "Networking & Brand",
+        title: "LinkedIn & X (Twitter) Strategy",
+        html: `
+    <h4>LinkedIn — Your Searchable Professional Index</h4>
+    <ul>
+      <li><b>Headline:</b> Be specific, not aspirational. <i>'2nd Year CSE | Building Distributed Cache in Go | C++ & DSA'</i> beats <i>'Aspiring Software Engineer'</i>.</li>
+      <li><b>Proof of Work:</b> Post 1–2 times a month showing what you built, what failed, and how you fixed it. Skip generic motivational fluff.</li>
+      <li><b>Cold Messaging:</b> Send concise notes with a clear ask and link to your GitHub/portfolio. Never start with 'Hi sir, please refer me'.</li>
+    </ul>
+    <h4>X — The Developer Town Square</h4>
+    <ul>
+      <li>Follow engineers in your niche (AIML, Systems, Web). High-signal discussions happen here first.</li>
+      <li>Engage with thoughtful technical comments rather than shouting into the void.</li>
+    </ul>
+  `
+      },
+      {
+        id: "failure-modes",
+        eyebrow: "Avoid Pitfalls",
+        title: "How This Roadmap Breaks (And How to Fix It)",
+        html: `
+    <ul>
+      <li><b>Month 4 Burnout:</b> Recursion and Dynamic Programming cause 60% of students to quit. Lower your daily problem count, but never skip three days in a row.</li>
+      <li><b>Tutorial Hell:</b> Watching a 20-hour tutorial is not learning. Code without looking at the video. Build small, broken things yourself.</li>
+      <li><b>Abandoning DSA After Year 1:</b> Problem solving decays rapidly. Keep a steady 3–5 problems per week throughout Years 2, 3, and 4.</li>
+      <li><b>Rushing Frameworks Over Basics:</b> Learning React before understanding JavaScript closures and promises means you cannot debug production bugs.</li>
+    </ul>
+  `
+      },
+      {
+        id: "curated-resources",
+        eyebrow: "Curated Library",
+        title: "Essential Tools, Sheets & Links",
+        html: `
+    <h4>LeetCode Problem Sheets</h4>
+    <ul>
+      <li><a href="https://neetcode.io/practice" target="_blank" rel="noopener">NeetCode 150</a> — The definitive pattern-based interview prep checklist with video solutions.</li>
+      <li><a href="https://neetcode.io/practice" target="_blank" rel="noopener">NeetCode 250</a> — Extended problem set targeting FAANG and high-bar engineering interviews.</li>
+      <li><a href="https://learnyard.com/practice/dsa" target="_blank" rel="noopener">Faraz's 300 Sheet</a> — Pattern-organized practice for systematic recognition.</li>
+    </ul>
+    <h4>Competitive Programming & Math</h4>
+    <ul>
+      <li><a href="https://www.tle-eliminators.com/cp-sheet" target="_blank" rel="noopener">TLE CP-31 Sheet</a> — Structured rating-wise practice (800 to 1600+).</li>
+      <li><a href="https://www.youtube.com/@AlgorithmswithShayan" target="_blank" rel="noopener">Algorithms with Shayan</a> — Advanced graph, segment tree, and ICPC tutorials.</li>
+      <li><a href="https://www.youtube.com/@ColinGalen/playlists" target="_blank" rel="noopener">Colin Galen</a> — Number theory, problem-solving mindset, and contest psychology.</li>
+    </ul>
+    <h4>Open Source & Career Portals</h4>
+    <ul>
+      <li><a href="https://resources.devweekends.com/resources/open-source-programs" target="_blank" rel="noopener">Open Source Programs Directory (DevWeekends)</a> — Complete guide to GSoC, LFX, MLH, and Summer of Bitcoin.</li>
+      <li><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a> — The gold standard repository for distributed systems fundamentals.</li>
+    </ul>
+  `
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT & STORAGE
+       ========================================================================= */
+    const STORAGE_KEY = 'cs-roadmap-progress-v2';
+    const THEME_KEY = 'cs-guide-theme';
+
+    function loadSavedState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function saveState(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let userProgress = loadSavedState();
+    const yearStats = {};
+
+    /* =========================================================================
+       THEME LOGIC
+       ========================================================================= */
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(saved);
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const isDark = theme === 'dark';
+      document.getElementById('themeText').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      document.getElementById('themeIcon').innerHTML = isDark
+        ? `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`
+        : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('mobileThemeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    /* =========================================================================
+       RENDER ROADMAP DOM
+       ========================================================================= */
+    const yearsContainer = document.getElementById('yearsContainer');
+    const railGrid = document.getElementById('railGrid');
+
+    YEARS_DATA.forEach((year, yIdx) => {
+      let totalItemsInYear = 0;
+      year.groups.forEach(g => totalItemsInYear += g.items.length);
+      yearStats[year.id] = { done: 0, total: totalItemsInYear };
+
+      // 1. Build Year Card Shell
+      const section = document.createElement('section');
+      section.className = 'year-section';
+      section.id = year.id;
+
+      const cardShell = document.createElement('div');
+      cardShell.className = 'card-shell year-card' + (yIdx === 0 ? ' open' : '');
+      cardShell.style.setProperty('--accent', year.accent);
+
+      // Card Header
+      const headerBtn = document.createElement('button');
+      headerBtn.className = 'card-shell-header';
+      headerBtn.setAttribute('aria-expanded', yIdx === 0 ? 'true' : 'false');
+      headerBtn.innerHTML = `
+    <div>
+      <span class="card-eyebrow" style="color:${year.accent}">${year.name}</span>
+      <h2 class="card-shell-title">${year.title}</h2>
+    </div>
+    <span class="card-counter" id="counter-${year.id}">0 / ${totalItemsInYear}</span>
+    <span class="card-chevron" aria-hidden="true"></span>
+  `;
+      headerBtn.addEventListener('click', () => {
+        const isOpen = cardShell.classList.toggle('open');
+        headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // Card Body
+      const bodyDiv = document.createElement('div');
+      bodyDiv.className = 'card-shell-body';
+      bodyDiv.innerHTML = `<p class="year-goal">${year.goal}</p>`;
+
+      // Render Groups & Expandable Items
+      year.groups.forEach((group, gIdx) => {
+        const grpDiv = document.createElement('div');
+        grpDiv.className = 'grp-block';
+        grpDiv.innerHTML = `<div class="grp-title">${group.name}</div>`;
+
+        group.items.forEach((item, iIdx) => {
+          const itemKey = `${year.id}_g${gIdx}_i${iIdx}`;
+          const isDone = !!userProgress[itemKey];
+          if (isDone) yearStats[year.id].done++;
+
+          const itemCard = document.createElement('div');
+          itemCard.className = 'roadmap-item' + (isDone ? ' completed' : '');
+          itemCard.id = `item-${itemKey}`;
+
+          // Detail content if present
+          let detailHTML = '';
+          if (item.detail) {
+            detailHTML = `
+          <div class="item-detail-panel">
+            ${item.detail.why ? `
+              <div class="detail-section">
+                <div class="detail-label">💡 Why This Matters</div>
+                <p>${item.detail.why}</p>
+              </div>
+            ` : ''}
+            ${item.detail.milestones ? `
+              <div class="detail-section">
+                <div class="detail-label">🎯 Key Milestones & Ready Criteria</div>
+                <ul class="detail-bullets">
+                  ${item.detail.milestones.map(m => `<li>${m}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${item.detail.links ? `
+              <div class="detail-section">
+                <div class="detail-label">🔗 Recommended Resources</div>
+                <div class="detail-links">
+                  ${item.detail.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener" class="detail-link-pill">${l[0]} ↗</a>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+          }
+
+          itemCard.innerHTML = `
+        <div class="item-header">
+          <button type="button" class="check-btn" role="checkbox" aria-checked="${isDone}" data-key="${itemKey}" data-year="${year.id}" aria-label="Mark complete"></button>
+          <div class="item-text-wrap">
+            <div class="item-title">${item.t}</div>
+            ${item.d ? `<div class="item-quick-desc">${item.d}</div>` : ''}
+          </div>
+          ${item.detail ? `
+            <div class="item-expand-icon" title="Expand detailed guidance">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          ` : ''}
+        </div>
+        ${detailHTML}
+      `;
+
+          // Checkbox click event (stops propagation to card expand)
+          const checkBtn = itemCard.querySelector('.check-btn');
+          checkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleItemDone(itemKey, year.id, itemCard, checkBtn);
+          });
+
+          // Item header click event (expands detail panel)
+          const itemHeader = itemCard.querySelector('.item-header');
+          itemHeader.addEventListener('click', (e) => {
+            if (item.detail) {
+              itemCard.classList.toggle('expanded');
+            }
+          });
+
+          grpDiv.appendChild(itemCard);
+        });
+
+        bodyDiv.appendChild(grpDiv);
+      });
+
+      cardShell.appendChild(headerBtn);
+      cardShell.appendChild(bodyDiv);
+      section.appendChild(cardShell);
+      yearsContainer.appendChild(section);
+
+      // 2. Build Rail Segment
+      const segBtn = document.createElement('button');
+      segBtn.className = 'rail-seg';
+      segBtn.innerHTML = `
+    <div class="rail-bar">
+      <div class="rail-fill" id="rail-fill-${year.id}" style="background:${year.accent}"></div>
+    </div>
+    <div class="rail-meta">
+      <span class="rail-name" style="color:${year.accent}">${year.name}</span>
+      <span class="rail-pct" id="rail-pct-${year.id}">0%</span>
+    </div>
+  `;
+      segBtn.addEventListener('click', () => {
+        if (!cardShell.classList.contains('open')) {
+          cardShell.classList.add('open');
+          headerBtn.setAttribute('aria-expanded', 'true');
+        }
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      railGrid.appendChild(segBtn);
+    });
+
+    // Render Extra Cards (Prose Sections)
+    const extrasContainer = document.getElementById('extrasContainer');
+    EXTRAS_DATA.forEach(extra => {
+      const sec = document.createElement('section');
+      sec.className = 'prose-card';
+      sec.id = extra.id;
+
+      const shell = document.createElement('div');
+      shell.className = 'card-shell';
+
+      const headBtn = document.createElement('button');
+      headBtn.className = 'card-shell-header';
+      headBtn.setAttribute('aria-expanded', 'false');
+      headBtn.innerHTML = `
+    <div>
+      <span class="card-eyebrow" style="color:var(--muted)">${extra.eyebrow}</span>
+      <h3 class="card-shell-title">${extra.title}</h3>
+    </div>
+    <span class="card-chevron" aria-hidden="true"></span>
+  `;
+      headBtn.addEventListener('click', () => {
+        const isOpen = shell.classList.toggle('open');
+        headBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      const body = document.createElement('div');
+      body.className = 'card-shell-body prose-inner';
+      body.innerHTML = extra.html;
+
+      shell.appendChild(headBtn);
+      shell.appendChild(body);
+      sec.appendChild(shell);
+      extrasContainer.appendChild(sec);
+    });
+
+    /* =========================================================================
+       PROGRESS TRACKING & TOASTS
+       ========================================================================= */
+    function toggleItemDone(key, yearId, cardEl, checkBtn) {
+      const isNowDone = !userProgress[key];
+      if (isNowDone) {
+        userProgress[key] = 1;
+        cardEl.classList.add('completed');
+        checkBtn.setAttribute('aria-checked', 'true');
+        yearStats[yearId].done++;
+      } else {
+        delete userProgress[key];
+        cardEl.classList.remove('completed');
+        checkBtn.setAttribute('aria-checked', 'false');
+        yearStats[yearId].done--;
+      }
+
+      saveState(userProgress);
+      updateStats(yearId);
+      checkMilestoneToast(yearId);
+    }
+
+    function updateStats(yearId) {
+      const stat = yearStats[yearId];
+      const pct = Math.round((stat.done / stat.total) * 100);
+
+      document.getElementById(`counter-${yearId}`).textContent = `${stat.done} / ${stat.total}`;
+      document.getElementById(`rail-fill-${yearId}`).style.width = `${pct}%`;
+      document.getElementById(`rail-pct-${yearId}`).textContent = `${pct}%`;
+
+      // Update overall progress
+      let totalDone = 0;
+      let totalItems = 0;
+      Object.values(yearStats).forEach(s => {
+        totalDone += s.done;
+        totalItems += s.total;
+      });
+      const overallPct = Math.round((totalDone / totalItems) * 100);
+      document.getElementById('overallCount').textContent = `${totalDone} / ${totalItems} Completed`;
+      document.getElementById('overallFill').style.width = `${overallPct}%`;
+      document.getElementById('overallPct').textContent = `${overallPct}%`;
+    }
+
+    // Initialize all stats on load
+    Object.keys(yearStats).forEach(yId => updateStats(yId));
+
+    // Milestone Celebrations
+    const shownMilestones = new Set();
+    function checkMilestoneToast(yearId) {
+      const stat = yearStats[yearId];
+      const pct = Math.round((stat.done / stat.total) * 100);
+      [25, 50, 75, 100].forEach(m => {
+        const toastKey = `${yearId}-${m}`;
+        if (pct >= m && !shownMilestones.has(toastKey)) {
+          shownMilestones.add(toastKey);
+          const yName = YEARS_DATA.find(y => y.id === yearId)?.name || yearId;
+          showToast(m === 100 ? `🎉 ${yName} Completed! Outstanding work.` : `🔥 ${yName} is ${m}% Completed!`);
+        }
+      });
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      let toast = document.getElementById('milestoneToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'milestone-toast';
+        toast.id = 'milestoneToast';
+        document.body.appendChild(toast);
+      }
+      clearTimeout(toastTimeout);
+      toast.textContent = msg;
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    /* =========================================================================
+       SEARCH & FILTER LOGIC
+       ========================================================================= */
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+
+      document.querySelectorAll('.roadmap-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const match = !query || text.includes(query);
+        item.style.display = match ? 'block' : 'none';
+      });
+
+      // Expand parent cards when query matches
+      if (query) {
+        document.querySelectorAll('.card-shell').forEach(shell => {
+          shell.classList.add('open');
+          const header = shell.querySelector('.card-shell-header');
+          if (header) header.setAttribute('aria-expanded', 'true');
+        });
+      }
+    });
+
+    /* =========================================================================
+       TOOLBAR ACTIONS
+       ========================================================================= */
+    document.getElementById('expandAllItems').addEventListener('click', () => {
+      document.querySelectorAll('.roadmap-item').forEach(item => {
+        if (item.querySelector('.item-detail-panel')) item.classList.add('expanded');
+      });
+      document.querySelectorAll('.card-shell').forEach(shell => {
+        shell.classList.add('open');
+        shell.querySelector('.card-shell-header')?.setAttribute('aria-expanded', 'true');
+      });
+    });
+
+    document.getElementById('collapseAllItems').addEventListener('click', () => {
+      document.querySelectorAll('.roadmap-item').forEach(item => item.classList.remove('expanded'));
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      if (confirm('Are you sure you want to reset all checked progress?')) {
+        userProgress = {};
+        saveState(userProgress);
+        Object.keys(yearStats).forEach(yId => {
+          yearStats[yId].done = 0;
+          updateStats(yId);
+        });
+        document.querySelectorAll('.roadmap-item').forEach(item => item.classList.remove('completed'));
+        document.querySelectorAll('.check-btn').forEach(btn => btn.setAttribute('aria-checked', 'false'));
+        shownMilestones.clear();
+        showToast('Progress has been reset.');
+      }
+    });
+
+
+    /* =========================================================================
+       MOBILE SIDEBAR DRAWER
+       ========================================================================= */
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const mobileMenuOpen = document.getElementById('mobileMenuOpen');
+
+    mobileMenuOpen.addEventListener('click', () => {
+      sidebar.classList.add('open');
+      backdrop.classList.add('active');
+    });
+    backdrop.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      backdrop.classList.remove('active');
+    });
+
+    // Handle strategy & extras link clicks to auto-expand target card
+    function openTargetSection(hash) {
+      if (!hash) return;
+      const targetId = hash.replace('#', '');
+      const sec = document.getElementById(targetId);
+      if (sec) {
+        const shell = sec.querySelector('.card-shell');
+        if (shell) {
+          shell.classList.add('open');
+          const headBtn = shell.querySelector('.card-shell-header');
+          if (headBtn) headBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+    }
+
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          openTargetSection(href);
+        }
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      openTargetSection(window.location.hash);
+    });
+    if (window.location.hash) {
+      openTargetSection(window.location.hash);
+    }
+
+    /* Initialize */
+    initTheme();
+  </script>
+</body>
+
+</html>
